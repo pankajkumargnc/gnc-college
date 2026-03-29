@@ -8,10 +8,10 @@ export const PDF_CATEGORIES  = ['NAAC', 'Annual Report', 'IQAC', 'Regulations', 
 export const MENU_SECTIONS   = ['About Us', 'Campus', 'Academics', 'Admission', 'Activity', 'NAAC', 'Publication', 'Gallery']
 
 export const SOCIAL_LINKS = [
-  { id: 'facebook', label: 'f',  href: 'https://facebook.com/gnc.dhanbad' }, // ✅ Update with real URLs
-  { id: 'twitter',  label: 't',  href: 'https://twitter.com/' },
-  { id: 'youtube',  label: 'y',  href: 'https://youtube.com/' },
-  { id: 'linkedin', label: 'in', href: 'https://linkedin.com/' },
+  { id: 'facebook', label: 'f',  href: 'https://www.facebook.com/gnc.dhanbad/' },
+  { id: 'twitter',  label: 't',  href: 'https://twitter.com/GNCollegeDbn' },
+  { id: 'youtube',  label: 'y',  href: 'https://www.youtube.com/@GNCollegeDhanbad' },
+  { id: 'linkedin', label: 'in', href: 'https://www.linkedin.com/school/guru-nanak-college-dhanbad/' },
 ]
 
 export const initialNotices = [

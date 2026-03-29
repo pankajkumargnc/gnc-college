@@ -10,7 +10,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "test": "vitest run"
   },
   "dependencies": {
     "dompurify": "^3.3.3",
@@ -25,11 +26,16 @@
     "react-router-dom": "^7.13.1"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
     "@vitejs/plugin-react": "^4.2.1",
     "gh-pages": "^6.3.0",
+    "jsdom": "^29.0.1",
+    "sharp": "^0.34.5",
     "terser": "^5.46.0",
     "vite": "^7.3.1",
-    "vite-plugin-imagemin": "^0.4.0"
+    "vite-plugin-imagemin": "^0.4.0",
+    "vitest": "^4.1.2"
   },
   "_audit_note": "Cleaned by audit: removed unused packages: quill, react-quill, framer-motion"
 }

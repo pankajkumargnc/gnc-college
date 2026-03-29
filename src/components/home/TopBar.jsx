@@ -200,6 +200,9 @@ const TopBar = () => {
 
           <div className="tb-div" />
 
+          {/* Multilingual Translate */}
+          <div id="google_translate_element" style={{ alignSelf: 'center', marginRight: '4px' }}></div>
+
           {/* Dark Mode Toggle */}
           <DarkModeToggle />
 

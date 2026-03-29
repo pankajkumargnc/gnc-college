@@ -14,6 +14,9 @@ import PlacementsSection from "../components/home/PlacementsSection";
 import Ticker from "../components/Ticker";
 import PremiumTicker from "../components/PremiumTicker";
 import PDFModal from "../components/PDFModal";
+import useCountUp from "../hooks/useCountUp";
+import StudentTestimonials from "../components/StudentTestimonials";
+import EventCountdown from "../components/EventCountdown";
 
 const N = COLORS.navy || "#0f2347";
 const G = COLORS.gold || "#f4a023";
@@ -362,6 +365,25 @@ const UniHeader = ({ label, title1, title2, sub }) => {
     </div>
   );
 };
+
+const CounterItem = memo(({ label, value, icon, index }) => {
+  const numericStr = value.replace(/[^0-9]/g, "");
+  const suffix = value.replace(/[0-9,]/g, "");
+  const num = parseInt(numericStr, 10) || 0;
+  const [ref, displayValue] = useCountUp(num, 2500, suffix);
+
+  return (
+    <SA variant="rise" delay={`d${index + 1}`}>
+      <div className="gc r16">
+        <div className="hp-cnt-box" ref={ref}>
+          <div className="hp-cnt-icon">{icon}</div>
+          <div className="hp-cnt-num">{displayValue}</div>
+          <div className="hp-cnt-lbl">{label}</div>
+        </div>
+      </div>
+    </SA>
+  );
+});
 
 const QuickActionBar = () => (
   <div className="hp-qab">
@@ -757,6 +779,19 @@ const HomePage = ({
       <Ticker />
       <PremiumTicker items={updates?.length > 0 ? updates : TICKER_ITEMS} />
       <QuickActionBar />
+      
+      {/* Event Countdown */}
+      {upcomEv?.length > 0 && (
+        <div style={{ maxWidth: 1200, margin: "32px auto 0", padding: "0 20px" }}>
+          <SA variant="up">
+            <EventCountdown 
+              targetDate={upcomEv[0].date} 
+              eventName={upcomEv[0].title}
+            />
+          </SA>
+        </div>
+      )}
+
       <NotificationSection
         notices={finalNotices}
         announcements={announcements}
@@ -923,21 +958,17 @@ const HomePage = ({
         </div>
       </section>
 
+      <div className="hp-sec-divider" />
+      <StudentTestimonials />
+      <div className="hp-sec-divider" />
+
       <PlacementsSection />
 
       <section className="hp-cnt">
         <div className="hp-cnt-bg" />
         <div className="hp-cnt-grid">
           {COUNTERS.map((c, i) => (
-            <SA key={c.label} variant="rise" delay={`d${i + 1}`}>
-              <div className="gc r16">
-                <div className="hp-cnt-box">
-                  <div className="hp-cnt-icon">{c.icon}</div>
-                  <div className="hp-cnt-num">{c.value}</div>
-                  <div className="hp-cnt-lbl">{c.label}</div>
-                </div>
-              </div>
-            </SA>
+            <CounterItem key={c.label} {...c} index={i} />
           ))}
         </div>
       </section>

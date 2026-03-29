@@ -17,6 +17,7 @@ import QuickActionNav from "./components/QuickActionNav";
 import ErrorBoundary from "./components/ErrorBoundary";
 import AdminLogin from "./components/AdminLogin";
 import GlobalSearch from "./components/GlobalSearch";
+import AIChatbot from "./components/AIChatbot";
 import { COLORS } from "./styles/colors";
 import { navLinks as staticNavLinks } from "./data/db";
 import {
@@ -459,6 +460,7 @@ export default function App() {
           <Breadcrumbs />
           <QuickActionNav />
           <GlobalSearch notices={notices} events={events} />
+          <AIChatbot />
         </>
       )}
 
