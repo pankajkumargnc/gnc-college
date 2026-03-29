@@ -28,7 +28,7 @@ const DRIVE_CATEGORIES = [
     id: 'event_reports', 
     label: '🏆 Event Reports', 
     folderId: import.meta.env.VITE_DRIVE_EVENT_REPORT_FOLDER, 
-    dbCollection: 'eventReports',
+    dbCollection: 'events',
     type: 'pdf'
   },
   { 
@@ -116,14 +116,17 @@ export default function DriveTab({ logAct }) {
   const handlePublish = async (file) => {
     setProcessingId(file.id);
     try {
+      const isEv = activeTab.dbCollection === 'events';
       const publishData = {
-        title: file.name.replace('.pdf', ''), 
+        title: file.name.replace(/\.[^/.]+$/, ''), // Remove extension
         link: activeTab.type === 'pdf' ? `https://drive.google.com/file/d/${file.id}/preview` : file.thumbnailLink?.replace('=s220', '=s1600'),
         image: activeTab.type === 'pdf' ? '' : file.thumbnailLink?.replace('=s220', '=s1600'),
         date: new Date(file.createdTime).toISOString(),
         publishedAt: serverTimestamp(),
         driveId: file.id,
-        status: 'active'
+        status: isEv ? 'past' : 'active', // Past for events if published from Godown
+        type: isEv ? 'CULTURAL' : '', // Default for event reports
+        description: isEv ? 'Published from Google Drive.' : '',
       };
 
       await setDoc(doc(db, activeTab.dbCollection, file.id), publishData);

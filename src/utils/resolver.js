@@ -27,8 +27,11 @@ export const resolveUrl = (url) => {
   if (url.startsWith('data:')) return url;
 
   // 3. Handle Public Folder Paths (Relative to root)
-  // Remove leading slash if exists to avoid double slash
-  const clean = url.startsWith('/') ? url.slice(1) : url;
+  // 🛡️ FIX: Remove "public/" or "/public/" prefix if user accidentally included it
+  let clean = url.startsWith('/') ? url.slice(1) : url;
+  if (clean.toLowerCase().startsWith('public/')) {
+    clean = clean.slice(7);
+  }
 
   // Base URL from Vite (e.g. '/gncollege-website/')
   let base = (import.meta.env.BASE_URL || '/');

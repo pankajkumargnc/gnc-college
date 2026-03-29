@@ -219,40 +219,63 @@ export function FeeStructure() {
 /* ════════════════════════════════════════════════════════════
    4. ADMISSION NOTIFICATIONS (Live from Firebase)
 ════════════════════════════════════════════════════════════ */
-export function AdmissionNotification() {
+export function AdmissionNotification({ type, title }) {
   const [notices, setNotices] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const q = query(collection(db, 'notices'), orderBy('createdAt', 'desc'));
     const unsub = onSnapshot(q, snap => {
       const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       // Filter only Admission notices
-      setNotices(all.filter(n => n.type === 'Admission'));
-    });
+      const adm = all.filter(n => n.type === 'Admission');
+      
+      // Filter based on sub-type prop
+      if (type === 'latest') {
+        // Only show 'isNew' or very recent ones
+        setNotices(adm.filter(n => n.isNew !== false));
+      } else if (type === 'upcoming') {
+        // Show older ones or specific upcoming tagged ones
+        // For now, if no specific tag, show all admission notices
+        setNotices(adm);
+      } else {
+        setNotices(adm);
+      }
+      setLoading(false);
+    }, () => setLoading(false));
     return () => unsub();
-  }, []);
+  }, [type]);
+
+  const displayTitle = title || (type === 'latest' ? 'Latest Notifications' : 'Admission Notifications');
 
   return (
     <div style={{ background: '#f8fafc', minHeight: '100vh', fontFamily: "'DM Sans', sans-serif" }}>
-      <PageHeader title="Admission Notifications" subtitle="Latest updates, merit lists, and announcements regarding admissions." icon="📢" />
+      <PageHeader 
+        title={displayTitle} 
+        subtitle={type === 'latest' ? "Stay updated with the most recent merit lists and deadlines." : "Complete archive of admission-related announcements."} 
+        icon="📢" 
+      />
       <div style={{ maxWidth: 900, margin: '-40px auto 80px', padding: '0 20px', position: 'relative', zIndex: 10 }}>
         <Fade>
-          {notices.length === 0 ? (
+          {loading ? (
+             <div style={{ textAlign: 'center', padding: 60, background: '#fff', borderRadius: 20 }}>⏳ Loading notifications...</div>
+          ) : notices.length === 0 ? (
             <div style={{ textAlign: 'center', padding: 60, background: '#fff', borderRadius: 20, border: '2px dashed #e2e8f0' }}>
               <div style={{ fontSize: 40, marginBottom: 12 }}>📭</div>
-              <div style={{ fontWeight: 700, fontSize: 16, color: NAVY }}>No Admission Notices</div>
+              <div style={{ fontWeight: 700, fontSize: 16, color: NAVY }}>No {type === 'latest' ? 'New' : ''} Admission Notices Found</div>
+              <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 8 }}>Admin Panel → Notices tab mein 'Admission' type ke sath add karein.</p>
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               {notices.map((n, i) => (
-                <div key={n.id} style={{ background: '#fff', padding: 24, borderRadius: 16, borderLeft: `4px solid ${n.isNew ? '#ef4444' : NAVY}`, boxShadow: '0 4px 15px rgba(15,35,71,0.03)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 20 }}>
+                <div key={n.id} style={{ background: '#fff', padding: 24, borderRadius: 16, borderLeft: `5px solid ${n.isNew ? '#ef4444' : GOLD}`, boxShadow: '0 4px 15px rgba(15,35,71,0.03)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 20 }}>
                   <div>
                     {n.isNew && <span style={{ display: 'inline-block', background: '#fee2e2', color: '#ef4444', fontSize: 10, fontWeight: 900, padding: '2px 8px', borderRadius: 4, marginBottom: 8, animation: 'pulse 2s infinite' }}>🔴 NEW UPDATE</span>}
                     <div style={{ fontWeight: 700, fontSize: 16, color: NAVY, lineHeight: 1.5 }} dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(n.text) }} />
-                    <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 8 }}>🗓️ {new Date(n.date).toLocaleDateString()}</div>
+                    <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 8 }}>🗓️ {n.date ? new Date(n.date).toLocaleDateString() : 'Recent'}</div>
                   </div>
-                  {n.link && (
-                    <a href={n.link} target="_blank" rel="noreferrer" style={{ background: `${NAVY}15`, color: NAVY, padding: '10px 20px', borderRadius: 10, textDecoration: 'none', fontWeight: 800, fontSize: 13, whiteSpace: 'nowrap' }}>View Details ↗</a>
+                  {(n.link || n.url) && (
+                    <a href={n.link || n.url} target="_blank" rel="noreferrer" style={{ background: `${NAVY}15`, color: NAVY, padding: '10px 20px', borderRadius: 10, textDecoration: 'none', fontWeight: 800, fontSize: 13, whiteSpace: 'nowrap' }}>View Details ↗</a>
                   )}
                 </div>
               ))}

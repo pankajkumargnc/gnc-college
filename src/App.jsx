@@ -135,6 +135,7 @@ const WorkshopPage = LazyActivity("WorkshopPage");
 const SportsPage = LazyActivity("SportsPage");
 const RotaractClub = LazyActivity("RotaractClub");
 const SadbhavanaDiwas = LazyActivity("SadbhavanaDiwas");
+const CollaborationPage = LazyActivity("CollaborationPage");
 
 // Campus
 const CampusVisuals = LazyCampus("CampusVisuals");
@@ -912,6 +913,10 @@ export default function App() {
           <Route
             path="/activity/games-sports"
             element={<R el={<SportsPage />} />}
+          />
+          <Route
+            path="/activity/collaboration"
+            element={<R el={<CollaborationPage />} />}
           />
           <Route
             path="/activity/collaboration/rotaract-club"

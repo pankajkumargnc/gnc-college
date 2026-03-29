@@ -302,7 +302,7 @@ const CSS = `
   .hp-gal-filters{display:flex;justify-content:center;gap:10px;margin-bottom:44px;flex-wrap:wrap;}
   .hp-filter{padding:9px 22px;border-radius:50px;border:2px solid #edf2f7;background:#fff;color:${N};font-weight:700;font-size:13px;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s,box-shadow .25s;}
   .hp-filter:hover,.hp-filter.active{background:${N};color:#fff;border-color:${N};transform:translateY(-2px);box-shadow:0 5px 14px rgba(15,35,71,.2);}
-  .hp-gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 280px),1fr));gap:14px;}
+  .hp-gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%, 280px),1fr));gap:14px;}
   .hp-gal-item{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 4px 14px rgba(0,0,0,.06);cursor:pointer;transition:box-shadow .3s;}
   .gc:hover .hp-gal-item{box-shadow:0 8px 24px rgba(0,0,0,.12);}
   .hp-gal-img{width:100%;height:100%;object-fit:cover;transition:transform .55s;}
@@ -749,7 +749,7 @@ const HomePage = ({
   const allGal = gallery || [];
   const filtered =
     tab === "All Moments"
-      ? allGal
+      ? allGal.slice(0, 8)
       : allGal.filter((i) => i.cat === tab || i.album === tab);
 
   const recentEv = (events || [])

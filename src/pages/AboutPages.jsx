@@ -324,10 +324,13 @@ export function PrincipalMessage() {
       <PageLayout>
         <Fade>
           <div style={{ 
-            background: '#fff', 
+            background: 'rgba(255, 255, 255, 0.7)', 
+            backdropFilter: 'blur(16px) saturate(180%)',
+            WebkitBackdropFilter: 'blur(16px) saturate(180%)',
             borderRadius: 30, 
             padding: '50px 40px', 
             boxShadow: '0 20px 50px rgba(15,35,71,0.06)',
+            border: '1px solid rgba(255, 255, 255, 0.4)',
             position: 'relative',
             overflow: 'hidden'
           }}>
@@ -359,7 +362,13 @@ export function PrincipalMessage() {
                   justifyContent: 'center',
                   transform: 'rotate(-2deg)'
                 }}>
-                  <span style={{ fontSize: 100, transform: 'rotate(2deg)' }}>👨‍🏫</span>
+                  <img 
+                    src={resolveUrl('images/principal.webp')} 
+                    alt="Principal" 
+                    style={{ width:'100%', height:'100%', objectFit:'cover', transform:'rotate(2deg)' }}
+                    onError={e => { e.target.style.display='none'; e.target.nextSibling.style.display='block'; }}
+                  />
+                  <span style={{ fontSize: 100, transform: 'rotate(2deg)', display:'none' }}>👨‍🏫</span>
                 </div>
                 <div style={{ transform: 'translateY(-10px)' }}>
                   <div style={{ fontWeight: 900, fontSize: 22, color: N, marginBottom: 4, letterSpacing: '-0.5px' }}>Dr. Sanjay Prasad</div>
@@ -372,7 +381,7 @@ export function PrincipalMessage() {
                   <div style={{ 
                     marginTop: 24, 
                     padding: '16px', 
-                    background: '#f1f5f9', 
+                    background: 'rgba(15, 35, 71, 0.05)', 
                     borderRadius: 16,
                     fontSize: 13,
                     color: N,
@@ -428,7 +437,7 @@ export function PrincipalMessage() {
                     I invite you to explore our vibrant campus life, engage in our varied co-curricular activities, and become part of a legacy that prides itself on creating not just graduates, but responsible citizens of a global society.
                   </p>
                   
-                  <div style={{ marginTop: 40, borderTop: '1px solid #e2e8f0', paddingTop: 24 }}>
+                  <div style={{ marginTop: 40, borderTop: '1px solid rgba(0,0,0,0.06)', paddingTop: 24 }}>
                     <div style={{ fontSize: 18, fontWeight: 800, color: N }}>Dr. Sanjay Prasad</div>
                     <div style={{ fontSize: 14, color: G, fontWeight: 700 }}>Principal, GNC Dhanbad</div>
                     <div style={{ marginTop: 12, height: 40, opacity: 0.6, fontStyle: 'italic', fontFamily: 'Georgia, serif', fontSize: 24, color: '#94a3b8' }}>

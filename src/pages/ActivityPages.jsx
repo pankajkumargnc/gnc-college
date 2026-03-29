@@ -1,5 +1,5 @@
-// src/pages/ActivityPages.jsx
 import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
 import { db } from '../firebase';
 import { COLORS } from '../styles/colors';
@@ -191,6 +191,33 @@ export function SadbhavanaDiwas() {
         </Fade>
       </div>
       {previewPdf && <PDFModal url={previewPdf.url} title={previewPdf.title} onClose={() => setPreviewPdf(null)} />}
+    </div>
+  );
+}
+export function CollaborationPage() {
+  const items = [
+    { title: 'Rotaract Club', icon: '⚙️', path: '/activity/collaboration/rotaract-club', desc: 'Personal development and community service.', color: '#d91b5c' },
+    { title: 'National Integration', icon: '🕊️', path: '/activity/collaboration/sadbhavana-diwas', desc: 'Promoting peace and communal harmony.', color: '#059669' },
+  ];
+  return (
+    <div style={{ background: '#f8fafc', minHeight: '100vh', fontFamily: "'DM Sans', sans-serif" }}>
+      <PageHeader title="Collaborations & Clubs" subtitle="Student-led organizations and partnerships." icon="🤝" />
+      <div style={{ maxWidth: 1000, margin: '-40px auto 80px', padding: '0 20px', position: 'relative', zIndex: 10 }}>
+        <Fade>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: 24 }}>
+            {items.map((item, i) => (
+              <Link key={i} to={item.path} style={{ textDecoration: 'none' }}>
+                <div style={{ background: '#fff', borderRadius: 24, padding: 40, border: '1px solid #e2e8f0', boxShadow: '0 10px 30px rgba(15,35,71,0.05)', transition: 'all 0.3s', height: '100%' }} onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.borderColor = item.color; }} onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.borderColor = '#e2e8f0'; }}>
+                  <div style={{ fontSize: 48, marginBottom: 20 }}>{item.icon}</div>
+                  <h2 style={{ fontSize: 24, fontWeight: 900, color: NAVY, marginBottom: 12 }}>{item.title}</h2>
+                  <p style={{ color: '#64748b', lineHeight: 1.6, marginBottom: 24 }}>{item.desc}</p>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: item.color, fontWeight: 800, fontSize: 14 }}>Learn More →</div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </Fade>
+      </div>
     </div>
   );
 }
