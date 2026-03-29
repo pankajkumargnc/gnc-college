@@ -236,18 +236,32 @@ export default function DriveTab({ logAct }) {
                 }}>
                   
                   {/* File Icon / Thumbnail */}
-                  <div style={{ width: '44px', height: '44px', borderRadius: '8px', overflow: 'hidden', background: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, border: '1px solid #e2e8f0' }}>
+                  <div style={{ width: '48px', height: '48px', borderRadius: '10px', overflow: 'hidden', background: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, border: '1px solid #e2e8f0', boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.04)' }}>
                     {activeTab.type === 'image' && file.thumbnailLink ? (
-                      <img src={file.thumbnailLink} alt="thumb" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      <img src={file.thumbnailLink} alt="thumb" style={{ width: '100%', height: '100%', objectFit: 'cover' }} loading="lazy" decoding="async" />
                     ) : (
-                      <span style={{ fontSize: '24px' }}>📄</span>
+                      <div style={{ fontSize: '24px', background: '#fee2e2', color: '#ef4444', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900 }}>
+                        PDF
+                      </div>
                     )}
                   </div>
 
                   {/* File Info */}
                   <div style={{ flex: 1, minWidth: '200px' }}>
-                    <div style={{ fontWeight: 800, color: NAVY, fontSize: '14px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {file.name}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
+                      <div style={{ fontWeight: 800, color: NAVY, fontSize: '15px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '300px' }}>
+                        {file.name}
+                      </div>
+                      {!isPublished && (
+                        <span style={{ background: '#fef3c7', color: '#b45309', padding: '2px 8px', borderRadius: '6px', fontSize: '11px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                          <span style={{ fontSize: '10px', animation: 'spin 3s linear infinite' }}>⏳</span> Pending Sync
+                        </span>
+                      )}
+                      {isPublished && (
+                        <span style={{ background: '#dcfce7', color: '#166534', padding: '2px 8px', borderRadius: '6px', fontSize: '11px', fontWeight: 800 }}>
+                          ✅ Live
+                        </span>
+                      )}
                     </div>
                     <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px', fontWeight: 600 }}>
                       {new Date(file.createdTime).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} 

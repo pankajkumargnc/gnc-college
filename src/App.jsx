@@ -20,6 +20,8 @@ import GlobalSearch from "./components/GlobalSearch";
 import AIChatbot from "./components/AIChatbot";
 import { COLORS } from "./styles/colors";
 import { navLinks as staticNavLinks } from "./data/db";
+import { applySEOForRoute } from "./utils/seoManager";
+import { setupConnectivityMonitor, logError, SEVERITY } from "./utils/errorLogger";
 import {
   collection,
   onSnapshot,
@@ -244,6 +246,20 @@ export default function App() {
   const isAdminRoute =
     location.pathname.startsWith("/admin") ||
     window.location.hash.startsWith("#/admin");
+
+  // ── SEO: Update title + meta on every route change ──
+  useEffect(() => {
+    applySEOForRoute(location.pathname);
+  }, [location.pathname]);
+
+  // ── Network connectivity monitor ──
+  useEffect(() => {
+    const cleanup = setupConnectivityMonitor(
+      () => { import('react-hot-toast').then(m => m.default.error('⚠️ Internet connection lost!', { duration: 5000 })).catch(() => {}); },
+      () => { import('react-hot-toast').then(m => m.default.success('✅ Back online!', { duration: 3000 })).catch(() => {}); }
+    );
+    return cleanup;
+  }, []);
 
   // ── Jodit CSS — sirf /admin route pe load karo ──────────────────────────
   useEffect(() => {

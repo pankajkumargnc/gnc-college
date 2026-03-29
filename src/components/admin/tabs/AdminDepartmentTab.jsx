@@ -249,14 +249,39 @@ export default function AdminDepartmentTab() {
       `}</style>
 
       {/* Page header */}
-      <div style={{ marginBottom: 24 }}>
-        <h2 style={{ fontWeight: 900, fontSize: 22, color: NAVY, margin: '0 0 4px' }}>🏛️ Department Management</h2>
-        <p style={{ color: '#94a3b8', fontSize: 13, margin: 0 }}>
-          Saara department data yahan se manage karo — website pe automatically update hoga
-          <span style={{ marginLeft: 10, background: '#d1fae5', color: '#065f46', padding: '2px 9px', borderRadius: 6, fontSize: 11, fontWeight: 700 }}>
-            100% Free — No Storage Cost
-          </span>
-        </p>
+      <div style={{ marginBottom: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 14 }}>
+        <div>
+          <h2 style={{ fontWeight: 900, fontSize: 22, color: NAVY, margin: '0 0 4px' }}>🏛️ Department Management</h2>
+          <p style={{ color: '#94a3b8', fontSize: 13, margin: 0 }}>
+            Saara department data yahan se manage karo — website pe automatically update hoga
+            <span style={{ marginLeft: 10, background: '#d1fae5', color: '#065f46', padding: '2px 9px', borderRadius: 6, fontSize: 11, fontWeight: 700 }}>
+              100% Free — No Storage Cost
+            </span>
+          </p>
+        </div>
+        <button 
+          onClick={() => {
+            const webhookUrl = localStorage.getItem('DRIVE_WEBHOOK_URL');
+            if(!webhookUrl) {
+              const url = window.prompt("Google Apps Script Webhook URL enter karein:");
+              if(url) {
+                localStorage.setItem('DRIVE_WEBHOOK_URL', url);
+                toast.success('Webhook saved! Try again.');
+              }
+            } else {
+              toast.promise(
+                fetch(webhookUrl + '?name=' + activeDept + '_Department_Docs', { method: 'POST', mode: 'no-cors' }),
+                 {
+                   loading: 'Creating Google Drive folder...',
+                   success: 'Folder successfully created on Google Drive! ☁️',
+                   error: 'Failed to create folder'
+                 }
+              );
+            }
+          }}
+          style={{ background: '#fef3c7', color: '#b45309', border: '1.5px solid #fde68a', borderRadius: '10px', padding: '10px 18px', fontSize: '13px', fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 10px rgba(180,83,9,0.1)' }}>
+          <span style={{ fontSize: '16px' }}>☁️</span> Create Drive Folder
+        </button>
       </div>
 
       {/* Dept selector */}

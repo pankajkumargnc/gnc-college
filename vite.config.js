@@ -1,11 +1,17 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import viteCompression from "vite-plugin-compression";
 
-// GNC College — Optimized Vite Config v7
-// ✅ v7: Added pdfjs-dist worker support (fixes "fake worker" crash)
+// GNC College — Optimized Vite Config v8 (Ultra Pro Max / Compression)
+// ✅ v7: Added pdfjs-dist worker support 
+// ✅ v8: Added Brotli & Gzip compression for 90+ PageSpeed
 export default defineConfig({
   base: "/gncollege-website/",
-  plugins: [react()],
+  plugins: [
+    react(),
+    viteCompression({ algorithm: 'gzip', ext: '.gz' }),
+    viteCompression({ algorithm: 'brotliCompress', ext: '.br' })
+  ],
 
   build: {
     outDir: "dist",

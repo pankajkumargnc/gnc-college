@@ -562,33 +562,36 @@ export function CommitteePage({ name, desc, icon, purpose = [], responsibilities
           <div style={{ background:'#fff', borderRadius:20, padding:32, boxShadow:'0 8px 30px rgba(0,0,0,0.07)' }}>
             <h2 className="section-heading">Committee Members</h2>
             <div className="heading-underline" />
-            <DataMarker label={`${name} ke members — naam, designation, role`} />
-            <div style={{ overflowX:'auto' }}>
-              <table style={{ width:'100%', borderCollapse:'collapse', fontSize:14 }}>
-                <thead>
-                  <tr style={{ background:N, color:'#fff' }}>
-                    {['S.No.','Name','Designation','Department','Role'].map(h=>(
-                      <th key={h} style={{ padding:'12px 16px', textAlign:'left', fontWeight:700 }}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {[1,2,3,4,5].map((_,i)=>(
-                    <tr key={i} style={{ background:i%2===0?'#f8fafc':'#fff', borderBottom:'1px solid #e2e8f0' }}>
-                      <td style={{ padding:'11px 16px', color:'#64748b' }}>{i+1}</td>
-                      <td style={{ padding:'11px 16px', fontWeight:600, color:'#94a3b8' }}>✏️ [Name]</td>
-                      <td style={{ padding:'11px 16px', color:'#94a3b8' }}>✏️ [Designation]</td>
-                      <td style={{ padding:'11px 16px', color:'#94a3b8' }}>✏️ [Dept]</td>
-                      <td style={{ padding:'11px 16px' }}>
-                        <span style={{ background:i===0?'#fef3c7':'#f1f5f9', color:i===0?'#92400e':'#475569', padding:'3px 10px', borderRadius:6, fontSize:12, fontWeight:700 }}>
-                          {i===0?'Chairperson':i===1?'Member Secretary':'Member'}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            
+            <div style={{ 
+              marginTop: 20, 
+              padding: '40px 20px', 
+              background: 'linear-gradient(145deg, #f8fafc, #f1f5f9)', 
+              borderRadius: 16, 
+              border: '2px dashed #cbd5e1', 
+              textAlign: 'center' 
+            }}>
+              <div style={{ fontSize: 32, marginBottom: 12 }}>👥</div>
+              <div style={{ color: N, fontWeight: 800, fontSize: 18, marginBottom: 8 }}>
+                Member Directory Updating
+              </div>
+              <div style={{ color: '#64748b', fontSize: 14, maxWidth: 400, margin: '0 auto', lineHeight: 1.6 }}>
+                The official roster for the {name} is currently being finalized for the current academic session. Please check back later for the updated list.
+              </div>
+              <div style={{ 
+                display: 'inline-block', 
+                marginTop: 20, 
+                background: '#e2e8f0', 
+                color: '#475569', 
+                padding: '6px 14px', 
+                borderRadius: 20, 
+                fontSize: 12, 
+                fontWeight: 700 
+              }}>
+                Coming Soon
+              </div>
             </div>
+            
           </div>
         </Fade>
       </PageLayout>

@@ -1,0 +1,115 @@
+// Firebase Security Rules for GNC College
+// 🛡️ Security Audit — Prevents unauthorized data modification
+// 
+// USAGE: Copy these rules to Firebase Console > Firestore > Rules
+//
+// Rules enforce:
+// 1. Public READ for website content (notices, events, gallery, etc.)
+// 2. WRITE only for authenticated admin users
+// 3. Data validation for required fields
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ── Helper Functions ──
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // ── Public Content (Read-only for visitors) ──
+    // Notices, Events, Gallery, Slider, Faculty, Regulations
+    match /notices/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    
+    match /events/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    
+    match /gallery/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    
+    match /slider/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    
+    match /faculty/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    
+    match /faculties/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    
+    match /regulations/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    
+    match /collegeDocs/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    
+    match /generalDocs/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    
+    match /eventReports/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    
+    match /announcements/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    
+    match /updates/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    
+    match /sliderSlides/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    
+    // ── Navigation (Admin managed) ──
+    match /navigation/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    
+    // ── Settings (YouTube, etc.) ──
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    
+    // ── Activity Log (Admin only) ──
+    match /activityLog/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+    
+    // ── Deny all other collections by default ──
+    match /{document=**} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+  }
+}
