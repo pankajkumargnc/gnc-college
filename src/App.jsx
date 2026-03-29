@@ -16,6 +16,7 @@ import Breadcrumbs from "./components/Breadcrumbs";
 import QuickActionNav from "./components/QuickActionNav";
 import ErrorBoundary from "./components/ErrorBoundary";
 import AdminLogin from "./components/AdminLogin";
+import GlobalSearch from "./components/GlobalSearch";
 import { COLORS } from "./styles/colors";
 import { navLinks as staticNavLinks } from "./data/db";
 import {
@@ -457,6 +458,7 @@ export default function App() {
           <Navbar onAdminClick={handleOpenAdminTab} navLinks={baseNavLinks} />
           <Breadcrumbs />
           <QuickActionNav />
+          <GlobalSearch notices={notices} events={events} />
         </>
       )}
 

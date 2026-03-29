@@ -3,6 +3,7 @@
 import React from "react";
 import { COLORS } from '../../styles/colors';
 import { SOCIAL_LINKS } from '../../data/db';
+import DarkModeToggle from '../DarkModeToggle';
 
 const TopBar = () => {
   const whatsappLink = { id: 'whatsapp', label: 'W', href: 'https://wa.me/917903340991' };
@@ -196,6 +197,11 @@ const TopBar = () => {
               🎓 Apply Online
             </a>
           </div>
+
+          <div className="tb-div" />
+
+          {/* Dark Mode Toggle */}
+          <DarkModeToggle />
 
           <div className="tb-div" />
 

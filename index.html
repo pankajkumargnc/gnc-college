@@ -105,11 +105,11 @@
 
     <!-- ══ Fonts — Non-blocking (print trick) ══ -->
     <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Grotesk:wght@700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Space+Grotesk:wght@700;800;900&display=swap"
       media="print" onload="this.media='all'" />
     <noscript>
       <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Grotesk:wght@700;800;900&display=swap" />
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Space+Grotesk:wght@700;800;900&display=swap" />
     </noscript>
 
     <!-- ══ Prefetch Next-Load Assets ══ -->
@@ -118,9 +118,48 @@
 
     <!-- ══ Critical Inline CSS — Prevents FOUC & CLS ══ -->
     <style>
+      /* ── Dark Mode CSS Variables ── */
+      :root {
+        --bg-primary: #f4f7f9;
+        --bg-secondary: #ffffff;
+        --bg-card: #ffffff;
+        --bg-nav: #ffffff;
+        --text-primary: #1e293b;
+        --text-secondary: #475569;
+        --text-muted: #94a3b8;
+        --border-color: #e2e8f0;
+        --shadow-sm: 0 2px 8px rgba(0,0,0,.04);
+        --shadow-md: 0 8px 25px rgba(0,0,0,.07);
+        --shadow-lg: 0 14px 36px rgba(11,31,78,.13);
+        --navy: #0f2347;
+        --gold: #f4a023;
+        --glass-bg: rgba(255,255,255,0.65);
+        --glass-border: rgba(255,255,255,0.5);
+        --overlay-light: rgba(15,35,71,0.06);
+        color-scheme: light;
+      }
+      [data-theme="dark"] {
+        --bg-primary: #0a0f1a;
+        --bg-secondary: #111827;
+        --bg-card: #1a2234;
+        --bg-nav: rgba(17,24,39,0.92);
+        --text-primary: #e2e8f0;
+        --text-secondary: #94a3b8;
+        --text-muted: #64748b;
+        --border-color: #1e293b;
+        --shadow-sm: 0 2px 8px rgba(0,0,0,.3);
+        --shadow-md: 0 8px 25px rgba(0,0,0,.4);
+        --shadow-lg: 0 14px 36px rgba(0,0,0,.5);
+        --navy: #1e3a6e;
+        --gold: #f4a023;
+        --glass-bg: rgba(17,24,39,0.85);
+        --glass-border: rgba(255,255,255,0.08);
+        --overlay-light: rgba(244,160,35,0.06);
+        color-scheme: dark;
+      }
       *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
       html{overflow-x:hidden;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-      body{overflow-x:hidden;max-width:100vw;background:#f4f7f9;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1e293b;-webkit-font-smoothing:antialiased}
+      body{overflow-x:hidden;max-width:100vw;background:var(--bg-primary);font-family:'Inter','Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--text-primary);-webkit-font-smoothing:antialiased;transition:background .3s ease,color .3s ease}
       #root{overflow-x:hidden;max-width:100vw}
       /* ── Skip Navigation Link (Accessibility) ── */
       .skip-link{position:absolute;top:-100%;left:16px;z-index:999999;background:#0f2347;color:#f4a023;padding:12px 20px;border-radius:0 0 8px 8px;font-weight:700;font-size:15px;text-decoration:none;transition:top .15s;border:2px solid #f4a023}
@@ -129,12 +168,16 @@
       :focus-visible{outline:3px solid #f4a023;outline-offset:2px;border-radius:4px}
       /* ── Splash Screen ── */
       .splash-screen{position:fixed;inset:0;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:999999;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity .8s ease,visibility .8s ease}
+      [data-theme="dark"] .splash-screen{background:rgba(10,15,26,.95)}
       .splash-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
       @keyframes pulseGlow{0%,100%{transform:scale(.96);opacity:.85}50%{transform:scale(1.05);opacity:1}}
       @keyframes fadeInOut{0%,100%{opacity:.4}50%{opacity:1}}
       @media(prefers-reduced-motion:reduce){.splash-logo,.splash-text{animation:none!important}}
       .splash-logo{height:clamp(80px,12vw,120px);animation:pulseGlow 2s infinite ease-in-out;will-change:transform,opacity}
-      .splash-text{margin-top:24px;font-size:clamp(11px,.85vw,14px);font-weight:800;color:#0f2347;letter-spacing:4px;text-transform:uppercase;animation:fadeInOut 1.5s infinite;will-change:opacity}
+      .splash-text{margin-top:24px;font-size:clamp(11px,.85vw,14px);font-weight:800;color:var(--navy);letter-spacing:4px;text-transform:uppercase;animation:fadeInOut 1.5s infinite;will-change:opacity}
+      /* ── Page Transition Animation ── */
+      @keyframes pageEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+      #root>main{animation:pageEnter .4s cubic-bezier(.22,1,.36,1) both}
     </style>
 
   </head>
