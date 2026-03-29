@@ -118,7 +118,8 @@ export default function DriveTab({ logAct }) {
     try {
       const publishData = {
         title: file.name.replace('.pdf', ''), 
-        link: activeTab.type === 'pdf' ? `https://drive.google.com/file/d/${file.id}/preview` : file.thumbnailLink?.replace('=s220', '=s1000'),
+        link: activeTab.type === 'pdf' ? `https://drive.google.com/file/d/${file.id}/preview` : file.thumbnailLink?.replace('=s220', '=s1600'),
+        image: activeTab.type === 'pdf' ? '' : file.thumbnailLink?.replace('=s220', '=s1600'),
         date: new Date(file.createdTime).toISOString(),
         publishedAt: serverTimestamp(),
         driveId: file.id,

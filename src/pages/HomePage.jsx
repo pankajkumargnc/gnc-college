@@ -17,20 +17,20 @@ import PDFModal from "../components/PDFModal";
 import useCountUp from "../hooks/useCountUp";
 import StudentTestimonials from "../components/StudentTestimonials";
 import EventCountdown from "../components/EventCountdown";
+import { resolveUrl } from "../utils/resolver";
 
 const N = COLORS.navy || "#0f2347";
 const G = COLORS.gold || "#f4a023";
 
 // Fallback image path resolving
 const getEventImg = (t) => {
-  const base = import.meta.env.BASE_URL;
   const paths = {
-    SEMINAR: `${base}images/slider_seminar.webp`,
-    WORKSHOP: `${base}images/slider_ncc.webp`,
-    SPORTS: `${base}images/slider_cricket.webp`,
-    CULTURAL: `${base}images/slider_baisakhi.webp`,
+    SEMINAR: "images/slider_seminar.webp",
+    WORKSHOP: "images/slider_ncc.webp",
+    SPORTS: "images/slider_cricket.webp",
+    CULTURAL: "images/slider_baisakhi.webp",
   };
-  return paths[t?.toUpperCase()] || `${base}images/college_photo.webp`;
+  return resolveUrl(paths[t?.toUpperCase()] || "images/college_photo.webp");
 };
 
 const TICKER_ITEMS = [
@@ -536,7 +536,7 @@ const GalItem = memo(({ img, index }) => {
     <div className="gc r14" ref={ref} style={{ transitionDelay: `${delay}s` }}>
       <div className={`hp-gal-item sa sa-scale${vis ? " visible" : ""}`}>
         <img
-          src={img.image || img.src}
+          src={resolveUrl(img.image || img.src || img.link)}
           alt={img.title}
           className="hp-gal-img"
           loading="lazy"

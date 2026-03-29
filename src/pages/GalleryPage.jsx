@@ -12,6 +12,7 @@ import { db } from '../firebase';
 import { COLORS } from '../styles/colors';
 import { createPortal } from 'react-dom';
 import PremiumPagination from '../components/PremiumPagination';
+import { resolveUrl } from '../utils/resolver';
 
 const ITEMS_PER_PAGE = 12;
 
@@ -230,11 +231,17 @@ export default function GalleryPage({ gallery: galleryProp }) {
               >
                 <div className="gal-img-item">
                   <img
-                    src={img.image || img.src}
+                    src={img.image || img.src || img.link}
                     alt={img.title || img.cat || img.album || 'Gallery photo'}
                     className="gal-img"
                     loading="lazy"
                     decoding="async"
+                    onError={(e) => {
+                      if (img.link && img.link.includes('drive.google.com')) {
+                        const id = img.link.match(/[-\w]{25,}/);
+                        if (id) e.target.src = `https://lh3.googleusercontent.com/d/${id[0]}`;
+                      }
+                    }}
                   />
                   <div className="gal-ov">
                     <div className="gal-cat">{img.cat || img.album || 'Gallery'}</div>
@@ -289,9 +296,16 @@ export default function GalleryPage({ gallery: galleryProp }) {
           {/* Image */}
           <div onClick={e => e.stopPropagation()} style={{ textAlign:'center' }}>
             <img
-              src={filtered[light].image || filtered[light].src}
+              src={filtered[light].image || filtered[light].src || filtered[light].link}
               alt={filtered[light].title || 'Photo'}
               className="lb-img"
+              onError={(e) => {
+                const link = filtered[light].link;
+                if (link && link.includes('drive.google.com')) {
+                  const id = link.match(/[-\w]{25,}/);
+                  if (id) e.target.src = `https://lh3.googleusercontent.com/d/${id[0]}`;
+                }
+              }}
             />
             {(filtered[light].title || filtered[light].cat || filtered[light].album) && (
               <div style={{ marginTop:14, color:'rgba(255,255,255,.8)', fontSize:14, fontWeight:600 }}>

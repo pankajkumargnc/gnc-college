@@ -5,6 +5,7 @@ import { collection, query, orderBy, onSnapshot, where } from 'firebase/firestor
 import { db } from '../firebase';
 import { COLORS } from '../styles/colors';
 import PDFModal from '../components/PDFModal'; // ✅ PDF Modal Import
+import { resolveUrl } from '../utils/resolver';
 import '../styles/index.css';
 
 const N = COLORS.navy || '#0f2347';
@@ -314,47 +315,129 @@ export function VisionMission() {
 export function PrincipalMessage() {
   useScrollTop();
   return (
-    <div>
-      <PageHero title="Principal's Message" subtitle="A word from our Principal to students and parents" icon="🎓" />
+    <div style={{ background: '#f8fafc', minHeight: '100vh' }}>
+      <PageHero 
+        title="Principal's Message" 
+        subtitle="Leading with Vision, Educating with Heart" 
+        icon="🎓" 
+      />
       <PageLayout>
         <Fade>
-          <div style={{ background:'#fff', borderRadius:20, padding:40, boxShadow:'0 8px 30px rgba(0,0,0,0.07)' }}>
-            <div style={{ display:'flex', gap:36, alignItems:'flex-start', flexWrap:'wrap', marginBottom:36 }}>
-              <div style={{ textAlign:'center', flexShrink:0 }}>
-                <DataMarker label="Principal ki photo ka path — src mein dalein" />
-                <div style={{ width:180, height:180, borderRadius:'50%', border:`6px solid ${G}`, boxShadow:'0 10px 30px rgba(15,35,71,0.2)', overflow:'hidden', margin:'0 auto', background:'#f1f5f9', display:'flex', alignItems:'center', justifyContent:'center' }}>
-                  <span style={{ fontSize:72 }}>👨‍💼</span>
+          <div style={{ 
+            background: '#fff', 
+            borderRadius: 30, 
+            padding: '50px 40px', 
+            boxShadow: '0 20px 50px rgba(15,35,71,0.06)',
+            position: 'relative',
+            overflow: 'hidden'
+          }}>
+            {/* Decorative accent */}
+            <div style={{ 
+              position: 'absolute', 
+              top: 0, 
+              right: 0, 
+              width: 150, 
+              height: 150, 
+              background: `radial-gradient(circle at top right, ${G}15, transparent 70%)`,
+              zIndex: 0
+            }} />
+
+            <div style={{ display: 'flex', gap: 48, alignItems: 'flex-start', flexWrap: 'wrap', position: 'relative', zIndex: 1 }}>
+              {/* Principal Profile Card */}
+              <div style={{ textAlign: 'center', flexShrink: 0, width: '100%', maxWidth: 280 }}>
+                <div style={{ 
+                  width: 220, 
+                  height: 220, 
+                  borderRadius: 24, 
+                  border: `8px solid #fff`, 
+                  boxShadow: '0 15px 35px rgba(15,35,71,0.12)', 
+                  overflow: 'hidden', 
+                  margin: '0 auto 24px', 
+                  background: `linear-gradient(135deg, ${N}05, ${N}15)`,
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  justifyContent: 'center',
+                  transform: 'rotate(-2deg)'
+                }}>
+                  <span style={{ fontSize: 100, transform: 'rotate(2deg)' }}>👨‍🏫</span>
                 </div>
-                <DataMarker label="Principal ka naam, qualification, experience" />
-                <div style={{ marginTop:14, fontWeight:800, fontSize:18, color:N }}>Prof. [Principal Name]</div>
-                <div style={{ fontSize:13, color:'#64748b', marginTop:4 }}>Principal</div>
-                <div style={{ fontSize:13, color:'#64748b' }}>Guru Nanak College, Dhanbad</div>
-                <div style={{ fontSize:12, color:'#94a3b8', marginTop:4 }}>[M.A., Ph.D.]</div>
+                <div style={{ transform: 'translateY(-10px)' }}>
+                  <div style={{ fontWeight: 900, fontSize: 22, color: N, marginBottom: 4, letterSpacing: '-0.5px' }}>Dr. Sanjay Prasad</div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: G, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>Principal</div>
+                  <div style={{ fontSize: 13, color: '#64748b', fontWeight: 500, lineHeight: 1.5 }}>
+                    M.A., Ph.D. (VBU, Hazaribagh)<br/>
+                    25+ Years of Academic Excellence
+                  </div>
+                  
+                  <div style={{ 
+                    marginTop: 24, 
+                    padding: '16px', 
+                    background: '#f1f5f9', 
+                    borderRadius: 16,
+                    fontSize: 13,
+                    color: N,
+                    fontWeight: 600,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 8
+                  }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span style={{ color: G }}>✉️</span> principal@gncollege.org
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span style={{ color: G }}>📞</span> +91 326 230 1201
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div style={{ flex:1, minWidth:260 }}>
-                <div style={{ borderLeft:`5px solid ${G}`, paddingLeft:24, marginBottom:24 }}>
-                  <p style={{ fontSize:20, fontStyle:'italic', color:N, fontWeight:700, lineHeight:1.6 }}>
-                    "Education is not merely the acquisition of knowledge, but the transformation of
-                    character and the cultivation of a purposeful life."
+
+              {/* Message Content */}
+              <div style={{ flex: 1, minWidth: 320 }}>
+                <div style={{ 
+                  borderLeft: `6px solid ${G}`, 
+                  paddingLeft: 30, 
+                  marginBottom: 32,
+                  background: `linear-gradient(90deg, ${G}08, transparent)`
+                }}>
+                  <p style={{ 
+                    fontSize: 'clamp(18px, 2.2vw, 24px)', 
+                    fontStyle: 'italic', 
+                    color: N, 
+                    fontWeight: 700, 
+                    lineHeight: 1.5,
+                    marginBottom: 0
+                  }}>
+                    "Education is not just about books; it's about lighting a fire within, a passion for truth, and a commitment to serve humanity."
                   </p>
+                </div>
+
+                <div style={{ color: '#475569', lineHeight: 1.9, fontSize: 16 }}>
+                  <p style={{ marginBottom: 20 }}>
+                    <strong>Dear Students, Parents, and Well-wishers,</strong>
+                  </p>
+                  <p style={{ marginBottom: 20 }}>
+                    It is with great pride and immense pleasure that I welcome you to Guru Nanak College, Dhanbad. For over five decades, this institution has stood as a bastion of quality education, deeply rooted in the values of equality, service, and excellence as preached by Guru Nanak Devji.
+                  </p>
+                  <p style={{ marginBottom: 20 }}>
+                    In the rapidly evolving landscape of the 21st century, we aim to provide an education that is not merely informative but transformative. Our focus is on holistic development — balancing academic rigour with skill development, ethical grounding, and social responsibility.
+                  </p>
+                  <p style={{ marginBottom: 20 }}>
+                    Wait for no one to tell you what you are capable of. At GNC, we provide the environment, the mentorship, and the resources; but the fire must come from you. Whether you are in the Arts, Commerce, or Vocational streams, our dedicated faculty is here to guide your journey from curiosity to mastery.
+                  </p>
+                  <p style={{ marginBottom: 32 }}>
+                    I invite you to explore our vibrant campus life, engage in our varied co-curricular activities, and become part of a legacy that prides itself on creating not just graduates, but responsible citizens of a global society.
+                  </p>
+                  
+                  <div style={{ marginTop: 40, borderTop: '1px solid #e2e8f0', paddingTop: 24 }}>
+                    <div style={{ fontSize: 18, fontWeight: 800, color: N }}>Dr. Sanjay Prasad</div>
+                    <div style={{ fontSize: 14, color: G, fontWeight: 700 }}>Principal, GNC Dhanbad</div>
+                    <div style={{ marginTop: 12, height: 40, opacity: 0.6, fontStyle: 'italic', fontFamily: 'Georgia, serif', fontSize: 24, color: '#94a3b8' }}>
+                      [Digital Signature]
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-            <h2 className="section-heading">Message to Students & Parents</h2>
-            <div className="heading-underline" />
-            <DataMarker label="Principal ka poora sandesh — 3-4 paragraphs" />
-            <p className="rich-text-content">
-              Dear Students and Parents, it gives me immense pleasure to welcome you to Guru Nanak College,
-              Dhanbad — an institution that has been nurturing young minds for over five decades.
-            </p>
-            <p className="rich-text-content mt-4">
-              Our college stands as a beacon of quality education in Jharkhand, offering a rich blend of
-              academic rigour, co-curricular activities, and personal development.
-            </p>
-            <p className="rich-text-content mt-4">
-              I invite you to be part of our vibrant community and assure you of our complete support at
-              every step of your academic journey.
-            </p>
           </div>
         </Fade>
       </PageLayout>
@@ -381,7 +464,7 @@ export function Organogram() {
             <h2 className="section-heading">Official Organogram (Image)</h2>
             <div className="heading-underline"/>
             <div style={{ textAlign:'center', marginTop:20 }}>
-              <img src={`${import.meta.env.BASE_URL}images/organogram.webp`} alt="College Organogram" style={{ maxWidth:'100%', borderRadius:10, boxShadow:'0 4px 16px rgba(0,0,0,0.1)' }}/>
+              <img src={resolveUrl('images/organogram.webp')} alt="College Organogram" style={{ maxWidth:'100%', borderRadius:10, boxShadow:'0 4px 16px rgba(0,0,0,0.1)' }}/>
             </div>
             <div style={{ textAlign:'center', marginTop:20 }}>
               <a href={pdfUrl} target="_blank" rel="noreferrer"

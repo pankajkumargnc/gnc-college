@@ -7,6 +7,7 @@
 // 🔥 Reduced Height & Compact Design
 
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { resolveUrl } from '../utils/resolver';
 
 const FALLBACK_SLIDES = [
   { id:'f1', image:'images/slider_baisakhi.webp',      title:'BAISAKHI DI SHAAM Celebration',           subtitle:'Celebrating culture and traditions'                        },
@@ -19,11 +20,8 @@ const FALLBACK_SLIDES = [
 // ── WebP path generator ───────────────────────────────────────────
 const resolveImage = (src) => {
   if (!src) return { webp: '', jpg: '' };
-  const isExternal = src.startsWith('http://') || src.startsWith('https://');
-  if (isExternal) return { webp: src, jpg: src };
-  const clean  = src.startsWith('/') ? src.slice(1) : src;
-  const base   = `${import.meta.env.BASE_URL}${clean}`;
-  const webp   = base.replace(/\.(jpg|jpeg|png)$/i, '.webp');
+  const base = resolveUrl(src);
+  const webp = base.replace(/\.(jpg|jpeg|png)$/i, '.webp');
   return { webp, jpg: base };
 };
 

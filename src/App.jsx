@@ -421,9 +421,37 @@ export default function App() {
       combinedLinks[aboutIdx].sub = aboutSub;
     }
 
-    // 3. Keep Gallery Fallback
-    return combinedLinks.map((link) =>
-      link.label === "Gallery" && (!link.sub || link.sub.length === 0)
+    // 3. Keep Gallery Fallback & Fix Broken Links
+    return combinedLinks.map((link) => {
+      // General fix for Admission -> Notification
+      if (link.label === "Admission" && link.sub) {
+        link.sub = link.sub.map((s1) => {
+          if (s1.label === "Notification" && s1.sub) {
+            s1.sub = s1.sub.map((s2) => {
+              if (s2.label === "Latest") s2.href = "/admission/notification/latest";
+              if (s2.label === "Upcoming News") s2.href = "/admission/notification/upcoming";
+              return s2;
+            });
+          }
+          return s1;
+        });
+      }
+
+      // Fix Collaboration Links
+      if (link.label === "Activity" && link.sub) {
+        link.sub = link.sub.map((s1) => {
+          if (s1.label === "Collaboration" && s1.sub) {
+            s1.sub = s1.sub.map((s2) => {
+              if (s2.label === "Rotaract Club") s2.href = "/activity/collaboration/rotaract-club";
+              if (s2.label === "Sadbhavana Diwas") s2.href = "/activity/collaboration/sadbhavana-diwas";
+              return s2;
+            });
+          }
+          return s1;
+        });
+      }
+
+      return link.label === "Gallery" && (!link.sub || link.sub.length === 0)
         ? {
             ...link,
             href: "/gallery",
@@ -432,8 +460,8 @@ export default function App() {
               { label: "Video Gallery", href: "/gallery/videos" },
             ],
           }
-        : link,
-    );
+        : link;
+    });
   }, [navLinks]);
 
   const handleOpenAdminTab = () => {

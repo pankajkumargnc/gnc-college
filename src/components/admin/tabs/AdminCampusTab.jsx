@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { doc, setDoc, onSnapshot, serverTimestamp, getDoc } from 'firebase/firestore'; // ✅ getDoc added
 import { db } from "../../../firebase";
 import toast from 'react-hot-toast';
+import { resolveUrl } from '../AdminShared';
 
 const NAVY = '#0f2347';
 const C    = '#0ea5e9';
@@ -181,8 +182,13 @@ export default function AdminCampusTab({ imgbbKey = '' }) {
             {images.map((img) => (
               <div key={img.id} style={{ position: 'relative', borderRadius: 12, overflow: 'hidden', border: '1.5px solid #e2e8f0', background: '#f8fafc' }}>
                 <div style={{ position: 'relative', height: 160 }}>
-                  <img src={img.url} alt={img.caption} style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                    onError={e => { e.target.style.display = 'none'; }} />
+                  <img src={resolveUrl(img.url)} alt={img.caption} style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    onError={e => { 
+                      if (img.url && img.url.includes('drive.google.com')) {
+                        const id = img.url.match(/[-\w]{25,}/);
+                        if (id) e.target.src = `https://lh3.googleusercontent.com/d/${id[0]}`;
+                      }
+                    }} />
                   <div
                     style={{ position: 'absolute', inset: 0, background: 'rgba(15,35,71,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0, transition: 'opacity 0.2s' }}
                     onMouseEnter={e => e.currentTarget.style.opacity = 1}

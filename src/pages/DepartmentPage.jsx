@@ -25,21 +25,29 @@ const FALLBACK_IMG = '/images/college_photo.webp';
 const DEPT_META = {
   bca: {
     short: 'BCA', icon: '💻', color: '#0ea5e9',
+    fullName: 'Bachelor of Computer Applications',
+    tagline: 'Empowering future tech leaders with cutting-edge expertise.',
     heroBg: 'linear-gradient(145deg,#f0f9ff,#dbeafe 50%,#fef9ec)',
     facultyKeys: ['BCA'],
   },
   bba: {
     short: 'BBA', icon: '📊', color: '#f59e0b',
+    fullName: 'Bachelor of Business Administration',
+    tagline: 'Strategic leadership and management for the modern world.',
     heroBg: 'linear-gradient(145deg,#fffbeb,#fef3c7 50%,#f0f9ff)',
     facultyKeys: ['BBA'],
   },
   commerce: {
     short: 'Commerce', icon: '🏦', color: '#10b981',
+    fullName: 'Department of Commerce',
+    tagline: 'Excellence in financial wisdom and business ethics.',
     heroBg: 'linear-gradient(145deg,#f0fdf4,#d1fae5 50%,#fef9ec)',
     facultyKeys: ['Commerce'],
   },
   humanities: {
     short: 'Humanities', icon: '📚', color: '#8b5cf6',
+    fullName: 'School of Humanities (Arts)',
+    tagline: 'Exploring human culture, languages, and creative expression.',
     heroBg: 'linear-gradient(145deg,#faf5ff,#ede9fe 50%,#f0f9ff)',
     facultyKeys: ['Hindi', 'English'],
     tabs: [
@@ -49,6 +57,8 @@ const DEPT_META = {
   },
   'social-science': {
     short: 'Social Science', icon: '🌍', color: '#ef4444',
+    fullName: 'School of Social Sciences',
+    tagline: 'Understanding society through history, politics, and economics.',
     heroBg: 'linear-gradient(145deg,#fff5f5,#fee2e2 50%,#fef9ec)',
     facultyKeys: ['History', 'Political Science', 'Economics'],
     tabs: [

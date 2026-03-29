@@ -5,6 +5,7 @@
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { COLORS } from '../styles/colors';
+import { resolveUrl } from '../utils/resolver';
 
 const N = COLORS.navy || '#0f2347';
 const G = COLORS.gold || '#f4a023';
@@ -74,10 +75,16 @@ export default function StaffPage({ faculties }) {
                     <div style={{ padding: '24px 20px', textAlign: 'center' }}>
                       <div style={{ position: 'relative', display: 'inline-block', marginBottom: 14 }}>
                         <img
-                          src={staff.imageUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(staff.name || 'Staff')}&background=0f2347&color=f4a023&size=120`}
+                          src={staff.imageUrl ? resolveUrl(staff.imageUrl) : `https://ui-avatars.com/api/?name=${encodeURIComponent(staff.name || 'Staff')}&background=0f2347&color=f4a023&size=120`}
                           alt={staff.name}
                           style={{ width: 100, height: 100, borderRadius: '50%', objectFit: 'cover', border: `3px solid ${G}` }}
-                          onError={e => { e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(staff.name || 'S')}&background=0f2347&color=f4a023&size=120`; }}
+                          onError={e => { 
+                            if (staff.imageUrl && staff.imageUrl.includes('drive.google.com')) {
+                              const id = staff.imageUrl.match(/[-\w]{25,}/);
+                              if (id) { e.target.src = `https://lh3.googleusercontent.com/d/${id[0]}`; return; }
+                            }
+                            e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(staff.name || 'S')}&background=0f2347&color=f4a023&size=120`; 
+                          }}
                         />
                         <div style={{ position: 'absolute', bottom: 2, right: 2, width: 18, height: 18, borderRadius: '50%', background: isTeaching ? '#10b981' : '#3b82f6', border: '2px solid #fff' }} />
                       </div>

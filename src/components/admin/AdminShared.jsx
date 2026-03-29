@@ -9,6 +9,10 @@ export const GOLD  = '#f4a023';
 export const WHITE = '#ffffff';
 export const BG    = '#f0f4f8';
 
+// ── Helpers ───────────────────────────────────────────────────────────────────
+import { resolveUrl } from '../../utils/resolver';
+export { resolveUrl };
+
 export const T = {
   navy: NAVY, navyL: '#1a3a6c', navyD: '#07152e',
   gold: GOLD, goldL: '#fbbf45', goldD: '#c97e10',

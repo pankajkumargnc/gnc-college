@@ -8,6 +8,7 @@ import { db } from '../firebase';
 import { COLORS } from '../styles/colors';
 import PDFModal from '../components/PDFModal';
 import PremiumPagination from '../components/PremiumPagination';
+import { resolveUrl } from '../utils/resolver';
 
 const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const EVENT_TYPES  = ['All','WORKSHOP','SEMINAR','CULTURAL','SPORTS','NSS','NCC','ACADEMIC'];
@@ -229,7 +230,16 @@ export default function EventsPage() {
                               <div style={{ height:180, position:'relative', overflow:'hidden', flexShrink:0 }}>
                                 <img src={imgSrc} alt={ev.title} className="evt-img"
                                   style={{ width:'100%', height:'100%', objectFit:'cover' }}
-                                  onError={e => { e.target.parentElement.style.background=m.grad; e.target.style.display='none'; }} />
+                                  onError={e => { 
+                                    if (imgSrc && imgSrc.includes('drive.google.com')) {
+                                      const id = imgSrc.match(/[-\w]{25,}/);
+                                      if (id) {
+                                        e.target.src = `https://lh3.googleusercontent.com/d/${id[0]}`;
+                                        return;
+                                      }
+                                    }
+                                    e.target.parentElement.style.background=m.grad; e.target.style.display='none'; 
+                                  }} />
                                 <div style={{ position:'absolute', inset:0, background:'linear-gradient(to bottom,transparent 50%,rgba(11,31,78,.75))' }} />
                                 <div style={{ position:'absolute', top:12, left:12, background:'rgba(255,255,255,.92)', borderRadius:9, padding:'6px 10px', textAlign:'center' }}>
                                   <div style={{ fontSize:10, fontWeight:700, color:'#718096' }}>{ev.displayMonth}</div>

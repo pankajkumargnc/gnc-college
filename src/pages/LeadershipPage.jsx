@@ -11,6 +11,7 @@
 import { useState, useEffect } from 'react';
 import { collection, query, where, onSnapshot } from 'firebase/firestore';
 import { db } from '../firebase';
+import { resolveUrl } from '../utils/resolver';
 
 // ── Config per type ──────────────────────────────────────────────────────────
 const TYPE_CONFIG = {
@@ -537,10 +538,16 @@ const LeadershipPage = ({ type = 'president', title }) => {
                 )}
                 <div className="lp-card-inner">
                   <img
-                    src={r.photo || FALLBACK}
+                    src={resolveUrl(r.photo) || FALLBACK}
                     alt={r.name}
                     className="lp-avatar"
-                    onError={e => { e.target.src = FALLBACK; }}
+                    onError={e => { 
+                      if (r.photo && r.photo.includes('drive.google.com')) {
+                        const id = r.photo.match(/[-\w]{25,}/);
+                        if (id) { e.target.src = `https://lh3.googleusercontent.com/d/${id[0]}`; return; }
+                      }
+                      e.target.src = FALLBACK; 
+                    }}
                   />
                   <div className="lp-card-body">
                     <div className="lp-card-name">{r.name}</div>
@@ -585,10 +592,16 @@ const LeadershipPage = ({ type = 'president', title }) => {
                     <td>
                       <div className="lp-tname">
                         <img
-                          src={r.photo || FALLBACK}
+                          src={resolveUrl(r.photo) || FALLBACK}
                           alt={r.name}
                           className="lp-tavatar"
-                          onError={e => { e.target.src = FALLBACK; }}
+                          onError={e => { 
+                            if (r.photo && r.photo.includes('drive.google.com')) {
+                              const id = r.photo.match(/[-\w]{25,}/);
+                              if (id) { e.target.src = `https://lh3.googleusercontent.com/d/${id[0]}`; return; }
+                            }
+                            e.target.src = FALLBACK; 
+                          }}
                         />
                         <div>
                           <div>{r.name}</div>

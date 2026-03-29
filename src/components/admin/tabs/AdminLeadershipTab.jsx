@@ -15,6 +15,7 @@ import {
 } from 'firebase/firestore';
 import { db } from "../../../firebase";
 import toast from 'react-hot-toast';
+import { resolveUrl } from '../AdminShared';
 
 // ── Config ────────────────────────────────────────────────────────────────────
 const TYPES = [
@@ -397,10 +398,16 @@ const AdminLeadershipTab = () => {
           onMouseOut={e => e.currentTarget.style.boxShadow = 'none'}
         >
           <img
-            src={r.photo || FALLBACK}
+            src={resolveUrl(r.photo) || FALLBACK}
             alt={r.name}
             style={S.avatar}
-            onError={e => { e.target.src = FALLBACK; }}
+            onError={e => { 
+              if (r.photo && r.photo.includes('drive.google.com')) {
+                const id = r.photo.match(/[-\w]{25,}/);
+                if (id) { e.target.src = `https://lh3.googleusercontent.com/d/${id[0]}`; return; }
+              }
+              e.target.src = FALLBACK; 
+            }}
           />
           <div style={S.cardBody}>
             <div style={S.cardName}>
@@ -534,10 +541,16 @@ const AdminLeadershipTab = () => {
                 {previewUrl && (
                   <img
                     key={previewUrl}
-                    src={previewUrl}
+                    src={resolveUrl(previewUrl)}
                     alt="preview"
                     style={S.photoPreview}
-                    onError={e => { e.target.style.display = 'none'; }}
+                    onError={e => { 
+                      if (previewUrl && previewUrl.includes('drive.google.com')) {
+                        const id = previewUrl.match(/[-\w]{25,}/);
+                        if (id) { e.target.src = `https://lh3.googleusercontent.com/d/${id[0]}`; return; }
+                      }
+                      e.target.style.display = 'none'; 
+                    }}
                   />
                 )}
                 <p style={S.tip}>ImgBB link paste karo ya /images/ local path use karo</p>
