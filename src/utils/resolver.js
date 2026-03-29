@@ -29,10 +29,10 @@ export const resolveUrl = (url) => {
   // 3. Handle Public Folder Paths (Relative to root)
   // Remove leading slash if exists to avoid double slash
   const clean = url.startsWith('/') ? url.slice(1) : url;
-  
+
   // Base URL from Vite (e.g. '/gncollege-website/')
   let base = (import.meta.env.BASE_URL || '/');
   if (!base.endsWith('/')) base += '/';
-  
+
   return `${base}${clean}`;
 };
