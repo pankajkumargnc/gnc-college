@@ -196,6 +196,34 @@ export default function App() {
   const [sliderSlides, setSliderSlides] = useState([]);
   const [navLinks, setNavLinks] = useState([]);
 
+  // ── Page loader spinner ──────────────────────────────────────────────────────
+  const PageLoader = () => (
+    <div
+      style={{
+        minHeight: "60vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        flexDirection: "column",
+        gap: 12,
+      }}
+    >
+      <div
+        style={{
+          width: 40,
+          height: 40,
+          border: `4px solid ${COLORS.gold}`,
+          borderTop: `4px solid ${COLORS.navy}`,
+          borderRadius: "50%",
+          animation: "spin 0.8s linear infinite",
+        }}
+      />
+      <div style={{ color: COLORS.navy, fontWeight: 700, fontSize: 14 }}>
+        Loading Content...
+      </div>
+    </div>
+  );
+
   // ── Admin auth ───────────────────────────────────────────────────────────
   const [adminAuthed, setAdminAuthed] = useState(
     () => sessionStorage.getItem("gnc_admin_auth") === "true",
@@ -408,11 +436,12 @@ export default function App() {
     );
   }, [navLinks]);
 
-  const handleOpenAdminTab = () =>
-    window.open(
-      `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, "")}/#/admin`,
-      "_blank",
-    );
+  const handleOpenAdminTab = () => {
+    // 🛡️ Construct the URL carefully to avoid double-nested /gncollege-website/ paths
+    const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+    const url = `${window.location.origin}${base}/#/admin`;
+    window.open(url, "_blank");
+  };
 
   return (
     <>
@@ -1052,7 +1081,11 @@ export default function App() {
           <BackToTop />
 
           <button
-            onClick={handleOpenAdminTab}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              handleOpenAdminTab();
+            }}
             title="Open Admin Panel"
             style={{
               position: "fixed",

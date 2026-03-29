@@ -115,8 +115,6 @@ export default function AdminLogin({ onSuccess, onClose }) {
 
   // ── ✅ PURE GLASSMORPHISM CSS ────────────────────────────────────────────────
   const CSS = `
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap&subset=latin');
-
     .gnc-login-root *, .gnc-login-root *::before, .gnc-login-root *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     .gnc-login-root {
@@ -126,11 +124,10 @@ export default function AdminLogin({ onSuccess, onClose }) {
       overflow: hidden;
     }
 
-    /* ── BACKGROUND (High-Quality Image + Dark Navy Gradient Overlay) ── */
+    /* ── BACKGROUND (High-Quality Gradient Overlay) ── */
     .gnc-bg {
       position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(15, 35, 71, 0.85) 0%, rgba(6, 14, 28, 0.5) 100%),
-                  url('https://images.unsplash.com/photo-1541339907198-e08756defefe?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+      background: linear-gradient(135deg, #0f2347 0%, #060e1c 100%);
     }
     .gnc-bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
     .gnc-bg-grid {
@@ -154,8 +151,8 @@ export default function AdminLogin({ onSuccess, onClose }) {
       border: 1px solid rgba(255, 255, 255, 0.15);
       box-shadow: 0 40px 100px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.05);
       
-      opacity: 0; transform: translateY(28px) scale(0.97);
-      transition: opacity .55s cubic-bezier(.22,1,.36,1), transform .55s cubic-bezier(.22,1,.36,1);
+      opacity: 1; transform: translateY(0) scale(1);
+      transition: none;
     }
     .gnc-wrap.show { opacity: 1; transform: translateY(0) scale(1); }
 
@@ -505,19 +502,40 @@ export default function AdminLogin({ onSuccess, onClose }) {
   };
 
   return (
-    <div className="gnc-login-root">
+    <div 
+      className="gnc-login-root"
+      style={{
+        position: 'fixed', inset: 0, zIndex: 100000,
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        fontFamily: "'Inter', sans-serif", overflow: 'hidden',
+        background: 'linear-gradient(135deg, #0f2347 0%, #060e1c 100%)'
+      }}
+    >
       <style>{CSS}</style>
 
       {/* ── BACKGROUND IMAGE + CANVAS PARTICLES ── */}
-      <div className="gnc-bg">
-        <canvas ref={canvasRef} style={{ width:'100%', height:'100%' }} />
-        <div className="gnc-bg-grid" />
+      <div 
+        className="gnc-bg"
+        style={{ position: 'absolute', inset: 0, zIndex: 0 }}
+      >
+        <canvas ref={canvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 1 }} />
+        <div className="gnc-bg-grid" style={{ position: 'absolute', inset: 0, zIndex: 2 }} />
         <div className="gnc-bg-glow1" />
         <div className="gnc-bg-glow2" />
       </div>
 
       {/* ── TRANSPARENT GLASS CARD ── */}
-      <div className={`gnc-wrap ${mounted ? 'show' : ''}`}>
+      <div 
+        className={`gnc-wrap ${mounted ? 'show' : ''}`}
+        style={{
+          position: 'relative', zIndex: 5, display: 'flex', width: '860px', 
+          maxWidth: '95vw', borderRadius: '24px', overflow: 'hidden',
+          background: 'rgba(255, 255, 255, 0.05)', backdropFilter: 'blur(25px)',
+          border: '1px solid rgba(255, 255, 255, 0.15)',
+          boxShadow: '0 40px 100px rgba(0,0,0,0.6)',
+          opacity: 1, visibility: 'visible', transition: 'none'
+        }}
+      >
 
         {/* ── LEFT PANEL ── */}
         <div className="gnc-left">

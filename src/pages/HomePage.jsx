@@ -5,7 +5,7 @@ import { doc, onSnapshot } from "firebase/firestore";
 import { db } from "../firebase";
 import { COLORS } from "../styles/colors";
 import { SOCIAL_LINKS } from "../data/db";
-import { useDriveDocs } from "../hooks/useDriveDocs";
+import { usePublishedDocs } from "../hooks/usePublishedDocs";
 
 import HeroSlider from "../components/HeroSlider";
 import HomeFeatures from "../components/HomeFeatures";
@@ -735,18 +735,17 @@ const HomePage = ({
   const [tab, setTab] = useState("All Moments");
   const [selectedPdf, setSelectedPdf] = useState(null);
 
-  const NOTICE_FOLDER_ID = import.meta.env.VITE_DRIVE_NOTICE_FOLDER;
-  const { docs: driveNotices } = useDriveDocs(NOTICE_FOLDER_ID);
+  const { docs: publishedNotices } = usePublishedDocs('notices');
 
-  const liveDriveNotices = driveNotices.map((doc) => ({
+  const liveNotices = publishedNotices.map((doc) => ({
     id: doc.id,
-    text: doc.name,
-    createdAt: { toDate: () => new Date(doc.rawDate) },
-    link: doc.previewUrl,
-    isNew: new Date() - new Date(doc.rawDate) < 7 * 24 * 60 * 60 * 1000,
+    text: doc.name || doc.title,
+    createdAt: { toDate: () => new Date(doc.rawDate || doc.date || new Date()) },
+    link: doc.url || doc.previewUrl,
+    isNew: new Date() - new Date(doc.rawDate || doc.date || new Date()) < 7 * 24 * 60 * 60 * 1000,
   }));
 
-  const finalNotices = liveDriveNotices.length > 0 ? liveDriveNotices : notices;
+  const finalNotices = liveNotices.length > 0 ? liveNotices : notices;
   const allGal = gallery || [];
   const filtered =
     tab === "All Moments"

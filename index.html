@@ -70,7 +70,6 @@
     </script>
 
     <!-- ══ PWA ══ -->
-    <link rel="manifest" href="./manifest.json" />
     <meta name="mobile-web-app-capable"                content="yes" />
     <meta name="apple-mobile-web-app-capable"          content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -99,22 +98,20 @@
     <link rel="dns-prefetch" href="https://i.ibb.co" />
 
     <!-- ══ Performance — LCP Critical Image Preload ══ -->
-    <link rel="preload" as="image" href="/gncollege-website/images/HeroSlider/slide0.webp"
-          type="image/webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="/gncollege-website/images/logo.webp" type="image/webp" />
+    <link rel="preload" as="image" href="images/logo.webp" type="image/webp" />
 
     <!-- ══ Fonts — Non-blocking (print trick) ══ -->
     <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Space+Grotesk:wght@700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Space+Grotesk:wght@700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap"
       media="print" onload="this.media='all'" />
     <noscript>
       <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Space+Grotesk:wght@700;800;900&display=swap" />
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Space+Grotesk:wght@700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" />
     </noscript>
 
     <!-- ══ Prefetch Next-Load Assets ══ -->
-    <link rel="prefetch" href="/gncollege-website/images/college_photo.webp" />
-    <link rel="prefetch" href="/gncollege-website/images/HeroSlider/slide1.webp" />
+    <link rel="prefetch" href="images/college_photo.webp" />
+    <link rel="prefetch" href="images/HeroSlider/slide1.webp" />
 
     <!-- ══ Google Translate Script ══ -->
     <script type="text/javascript">
@@ -145,6 +142,10 @@
       /* Hide top Google frame */
       .goog-te-banner-frame { display: none !important; }
       body { top: 0px !important; }
+      
+      /* ── 🛡️ Admin Shortcut: KILL SPLASH ── */
+      body.is-admin .splash-screen { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      body.is-admin #root > main { animation: none !important; opacity: 1 !important; transform: none !important; }
 
       /* ── Dark Mode CSS Variables ── */
       :root {
@@ -214,6 +215,15 @@
     <!-- ══ Accessibility — Skip Navigation ══ -->
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
+    <script>
+      // 🛡️ Admin Shortcut: Immediate class addition to kill splash via CSS
+      if (window.location.hash.indexOf('admin') !== -1 || window.location.href.indexOf('admin') !== -1) {
+        document.body.classList.add('is-admin');
+        var splash = document.getElementById('splash');
+        if (splash) splash.parentNode.removeChild(splash);
+      }
+    </script>
+
     <!-- ══ No-JS Fallback ══ -->
     <noscript>
       <style>
@@ -231,10 +241,9 @@
       </div>
     </noscript>
 
-    <!-- ══ Splash Screen ══ -->
     <div class="splash-screen" id="splash" role="status" aria-live="polite" aria-label="Website load ho rahi hai, kripya pratiksha karein">
       <img class="splash-logo"
-           src="/gncollege-website/images/logo.webp"
+           src="images/logo.webp"
            alt="Guru Nanak College, Dhanbad"
            width="120" height="120"
            onerror="this.style.display='none'" />
@@ -250,6 +259,14 @@
       (function() {
         var splash = document.getElementById('splash');
         if (!splash) return;
+        
+        // 🛡️ Admin Shortcut: If we are on admin route, kill splash NOW
+        if (window.location.hash.indexOf('admin') !== -1 || window.location.href.indexOf('admin') !== -1 || document.body.classList.contains('is-admin')) {
+          splash.style.display = 'none';
+          if (splash.parentNode) splash.parentNode.removeChild(splash);
+          return;
+        }
+
         var done = false;
         function hide() {
           if (done) return; done = true;
@@ -261,25 +278,15 @@
       })();
     </script>
 
-    <!-- ══ Service Worker ══ -->
+    <!-- ══ Service Worker Forcible Unregister (Dev Bypass CACHE) ══ -->
     <script>
       if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function() {
-          var host = window.location.hostname;
-          var isValid = host === 'localhost' || host === '127.0.0.1' ||
-                        host.includes('gncollege') || host.includes('github');
-          if (!isValid) return;
-          navigator.serviceWorker.register('./sw.js')
-            .then(function(reg) {
-              reg.addEventListener('updatefound', function() {
-                var nw = reg.installing;
-                nw.addEventListener('statechange', function() {
-                  if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-                    window.location.reload();
-                  }
-                });
-              });
-            }).catch(function() {});
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          for(let registration of registrations) {
+            registration.unregister().then(function(boolean) {
+              console.log('Unregistered stale service worker to fetch fresh local code: ', boolean);
+            });
+          }
         });
       }
     </script>

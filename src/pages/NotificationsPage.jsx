@@ -5,7 +5,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { COLORS } from '../styles/colors';
 import PDFModal from '../components/PDFModal';
 import PremiumPagination from '../components/PremiumPagination';
-import { useDriveDocs } from '../hooks/useDriveDocs'; // ✅ Drive Hook Import
+import { usePublishedDocs } from '../hooks/usePublishedDocs';
 
 const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const ITEMS_PER_PAGE = 15;
@@ -22,21 +22,20 @@ export default function NotificationsPage() {
   const navy = COLORS.navy || '#0B1F4E';
   const gold = COLORS.gold || '#C9A227';
 
-  // ✅ Fetching Notices directly from Google Drive
-  const NOTICE_FOLDER_ID = import.meta.env.VITE_DRIVE_NOTICE_FOLDER;
-  const { docs: driveNotices, loading, error } = useDriveDocs(NOTICE_FOLDER_ID);
+  // ✅ Fetching Published Notices directly from Firestore
+  const { docs: publishedNotices, loading, error } = usePublishedDocs('notices');
 
-  // Mapping Drive Data to match existing UI logic
+  // Mapping Published Data to match existing UI logic
   const notices = useMemo(() => {
-    return driveNotices.map(doc => ({
+    return publishedNotices.map(doc => ({
       id: doc.id,
-      text: doc.name, 
-      createdAt: { toDate: () => new Date(doc.rawDate) }, // Firebase jaisa object taaki logic break na ho
-      link: doc.previewUrl,
+      text: doc.name || doc.title, 
+      createdAt: { toDate: () => new Date(doc.rawDate || doc.date || new Date()) }, // Firebase jaisa object taaki logic break na ho
+      link: doc.url || doc.previewUrl,
       type: 'General',
-      isNew: (new Date() - new Date(doc.rawDate)) < 7 * 24 * 60 * 60 * 1000 // 7 din tak "NEW" badge dikhega
+      isNew: (new Date() - new Date(doc.rawDate || doc.date || new Date())) < 7 * 24 * 60 * 60 * 1000 // 7 din tak "NEW" badge dikhega
     }));
-  }, [driveNotices]);
+  }, [publishedNotices]);
 
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
@@ -98,7 +97,7 @@ export default function NotificationsPage() {
         <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(to right, ${navy}f2, ${navy}cc)` }} />
         <div style={{ position: 'relative', zIndex: 1, maxWidth: '1000px', margin: '0 auto' }}>
           <h1 style={{ color: '#fff', fontSize: '48px', fontWeight: 900, margin: '0 0 15px', letterSpacing: '-1px' }}>Notice Board</h1>
-          <p style={{ color: '#cbd5e1', fontSize: '18px', maxWidth: '600px', margin: 0, lineHeight: 1.6 }}>Official announcements & circulars directly from our Cloud Drive.</p>
+          <p style={{ color: '#cbd5e1', fontSize: '18px', maxWidth: '600px', margin: 0, lineHeight: 1.6 }}>Official announcements & circulars directly from our Cloud Database.</p>
         </div>
       </header>
 
@@ -121,7 +120,7 @@ export default function NotificationsPage() {
           </div>
         </div>
 
-        {error && <div style={{ color: 'red', textAlign: 'center', fontWeight: 'bold' }}>⚠️ Failed to sync with Google Drive</div>}
+        {error && <div style={{ color: 'red', textAlign: 'center', fontWeight: 'bold' }}>⚠️ Failed to load notices</div>}
 
         {!loading && (
           <div style={{ marginBottom: 16, fontSize: 13, color: '#64748b', fontWeight: 600 }}>
@@ -129,7 +128,7 @@ export default function NotificationsPage() {
           </div>
         )}
 
-        {loading ? <div style={{ textAlign: 'center', padding: '40px', color: '#64748b', fontWeight: 700 }}>⏳ Syncing with Google Drive...</div> : 
+        {loading ? <div style={{ textAlign: 'center', padding: '40px', color: '#64748b', fontWeight: 700 }}>⏳ Loading notices...</div> : 
          filtered.length === 0 ? <div style={{ textAlign: 'center', padding: '60px', border: '2px dashed #cbd5e1', borderRadius: '16px', color: '#64748b' }}>No notices match your filter.</div> : (
           <>
           {Object.entries(grouped).map(([monthYear, items]) => (

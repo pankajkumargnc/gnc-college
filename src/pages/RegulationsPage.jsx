@@ -2,16 +2,22 @@
 // ✅ BUG FIX: VITE_DRIVE_REGULATION_FOLDER → VITE_DRIVE_REGULATIONS_FOLDER
 
 import React, { useState, useEffect } from 'react';
-import { useDriveDocs } from '../hooks/useDriveDocs';
+import { usePublishedDocs } from '../hooks/usePublishedDocs';
 import PDFModal from '../components/PDFModal';
 import { COLORS } from '../styles/colors';
 
 export default function RegulationsPage() {
   const [selectedPdf, setSelectedPdf] = useState(null);
 
-  // ✅ FIX: REGULATION_FOLDER → REGULATIONS_FOLDER (matches .env key)
-  const REGULATION_FOLDER_ID = import.meta.env.VITE_DRIVE_REGULATIONS_FOLDER;
-  const { docs: regulations, loading, error } = useDriveDocs(REGULATION_FOLDER_ID, 'pdf');
+  const { docs: rawRegulations, loading, error } = usePublishedDocs('regulations');
+  
+  const regulations = rawRegulations.map(doc => ({
+      ...doc,
+      name: doc.name || doc.title,
+      previewUrl: doc.url || doc.previewUrl,
+      date: new Date(doc.rawDate || doc.date || new Date()).toLocaleDateString(),
+      size: doc.size || 'PDF'
+  }));
 
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
@@ -49,25 +55,21 @@ export default function RegulationsPage() {
           {loading && (
             <div style={{ textAlign:'center', padding:'40px', color:COLORS.navy, fontWeight:800 }}>
               <span style={{ display:'inline-block', animation:'spin 1s linear infinite', marginRight:10 }}>⏳</span>
-              Syncing with Google Drive...
+              Loading regulations from database...
             </div>
           )}
 
           {/* Error */}
           {error && !loading && (
             <div style={{ textAlign:'center', padding:'30px', background:'#fef2f2', color:'#ef4444', borderRadius:'12px', fontWeight:'bold' }}>
-              ⚠️ Failed to fetch regulations: {error}
-              <br />
-              <span style={{ fontSize:12, fontWeight:500 }}>
-                Check VITE_DRIVE_REGULATIONS_FOLDER in your .env file and ensure folder is shared publicly.
-              </span>
+              ⚠️ Failed to fetch regulations: {error.message || error}
             </div>
           )}
 
           {/* Empty */}
           {!loading && !error && regulations.length === 0 && (
             <div style={{ textAlign:'center', padding:'60px', border:'2px dashed #cbd5e1', borderRadius:'12px', color:'#64748b' }}>
-              No regulations uploaded yet. Please add PDFs to the Drive folder.
+              No regulations posted yet. Please check back later.
             </div>
           )}
 
